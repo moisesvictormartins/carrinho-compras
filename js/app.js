@@ -4,27 +4,22 @@ function adicionar() {
 
     let produtoSelect = document.getElementById("produto");
     let quantidadeInput = document.getElementById("quantidade");
-
     let produtoTexto = produtoSelect.value;
     let quantidade = parseInt(quantidadeInput.value);
 
-    // Validação
     if (isNaN(quantidade) || quantidade <= 0) {
         alert("Digite uma quantidade válida!");
         return;
     }
 
-    // Separar nome e preço
     let partes = produtoTexto.split(" - R$");
     let nomeProduto = partes[0];
     let precoUnitario = parseFloat(partes[1]);
 
     let subtotal = precoUnitario * quantidade;
 
-    // Atualizar total
     total += subtotal;
 
-    // Criar item do carrinho
     let lista = document.getElementById("lista-produtos");
 
     let item = document.createElement("section");
@@ -38,10 +33,8 @@ function adicionar() {
 
     lista.appendChild(item);
 
-    // Atualizar valor total
     document.getElementById("valor-total").textContent = `R$${total}`;
 
-    // Limpar campo quantidade
     quantidadeInput.value = "";
 }
 
